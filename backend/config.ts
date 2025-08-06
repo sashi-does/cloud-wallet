@@ -1,10 +1,9 @@
-import mongoose, { model, models } from "mongoose"
+import mongoose from "mongoose";
 
-const userSchema = new mongoose.Schema({
-    username: String,
-    password: String,
-    publicKey: String,
-    privateKey: String,
-})
+const uri = 'mongodb://localhost:27017/'
 
-export const userModel = models.User || model("User", userSchema)
+async function connectDb() {
+    await mongoose.connect(uri)
+}
+
+export default connectDb

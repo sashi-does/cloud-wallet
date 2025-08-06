@@ -1,14 +1,14 @@
 import express from "express"
-import { userModel } from "./config"
 import {Keypair} from "@solana/web3.js"
 import jwt from "jsonwebtoken"
+import { userModel } from "./model/userModel"
+import connectDb from "./config"
 
 const JWT_SECRET = 'sashi'
 
 const app = express()
 
-
-
+await connectDb()
 app.use(express.json())
 
 
